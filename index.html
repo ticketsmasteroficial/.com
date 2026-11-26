@@ -2,10 +2,31 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <title>Ticketmaster</title>
+  <title>ticketmaster Colombia - ticketmaster</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <style>
-    body { font-family: Arial, sans-serif; background:linear-gradient(135deg,#f3f7fb,#dde8f7); margin:0; padding:20px; }
+   <style>
+    
+body {
+  font-family: Arial, sans-serif;
+
+  /* Cambia el nombre por el de tu imagen */
+  background-image:
+    linear-gradient(
+      rgba(243,247,251,0.62),
+      rgba(221,232,247,0.62)
+    ),
+    url("FINAL.jpeg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-color: #dde8f7;
+
+  margin: 0;
+  padding: 20px;
+}
+
     h1, h2 { text-align:center; }
     .container { max-width:1200px; margin:0 auto; }
     .card { background:white; padding:20px; border-radius:14px; margin-top:20px; }
@@ -96,8 +117,8 @@ margin-bottom:25px;
 </head>
 <body>
 
-<h1> ROMEO SANTOS ° PRINCE ROYCE </h1>
-<p style="text-align:center">TOUR 2026  BOGOTÁ 02 DE OCTUBRE- VIVE CLARO</p>
+<h1> VIAJANDO POR EL MUNDO KAROL G</h1>
+<p style="text-align:center">ESTADIO EL CAMPÍN BOGOTÁ - DOMINGO 6 DE DICIEMBRE 2026 15:00</p>
 
 <div class="container">
 
@@ -140,12 +161,12 @@ margin-bottom:25px;
     <h2>Localidad</h2>
     <select id="localidad" disabled>
       <option value="" selected disabled>Seleccione una tribuna</option>
-      <option value="103">103</option>
-      <option value="106">106</option>
-      <option value="113">113</option>
-      <option value="114">114</option>
-      <option value="Platea C Sector 14">Platea C Sector 14</option>
-      <option value="Platea Central">Platea Central</option>
+      <option value="Norte Alta">Norte Alta</option>
+      <option value="Oriental Alta Familiar">Oriental Alta Familiar</option>
+      <option value="Oriental Baja">Oriental Baja</option>
+      <option value="Occidental Alta Vip">Occidental Alta Vip</option>
+      <option value="Occidental Baja">Occidental Baja</option>
+      <option value="Vip Oriental">Vip Oriental</option>
     </select>
   </div>
 
@@ -157,12 +178,12 @@ margin-bottom:25px;
     </div>
     <h2 id="tituloLocalidad"></h2>
 
-    <svg id="mapa103" viewBox="0 0 1000 700" style="display:none"><g id="asientos103"></g></svg>
-    <svg id="mapa106" viewBox="0 0 1000 600" style="display:none"><g id="asientos106"></g></svg>
-    <svg id="mapa113" viewBox="0 0 1000 700" style="display:none"><g id="asientos113"></g></svg>
-    <svg id="mapa114" viewBox="0 0 1000 600" style="display:none"><g id="asientos114"></g></svg>
-    <svg id="mapaPlatea C Sector 14" viewBox="0 0 1000 650" style="display:none"><g id="asientosPlatea C Sector 14"></g></svg>
-    <svg id="mapaPlatea Central" viewBox="0 0 1000 750" style="display:none"><g id="asientosPlatea Central"></g></svg>
+    <svg id="mapaNorte Alta" viewBox="0 0 1000 700" style="display:none"><g id="asientosNorte Alta"></g></svg>
+    <svg id="mapaOriental Alta Familiar" viewBox="0 0 1000 600" style="display:none"><g id="asientosOriental Alta Familiar"></g></svg>
+    <svg id="mapaOriental Baja" viewBox="0 0 1000 700" style="display:none"><g id="asientosOriental Baja"></g></svg>
+    <svg id="mapaOccidental Alta Vip" viewBox="0 0 1000 600" style="display:none"><g id="asientosOccidental Alta Vip"></g></svg>
+    <svg id="mapaOccidental Baja" viewBox="0 0 1000 650" style="display:none"><g id="asientosOccidental Baja"></g></svg>
+    <svg id="mapaVip Oriental" viewBox="0 0 1000 750" style="display:none"><g id="asientosVip Oriental"></g></svg>
   </div>
 
   <div class="card" id="confirm" style="display:none">
@@ -186,7 +207,7 @@ margin-bottom:25px;
 
     <div style="margin-top:15px">
       <p>Precio por boleta: <strong>$<span id="precioBoleta"></span></strong></p>
-      <p>Servicio: <strong>$60.000</strong></p>
+      <p>Servicio: <strong>$102.000</strong></p>
       <h3>TOTAL: $<span id="totalCompra"></span> COP</h3>
     </div>
 
@@ -297,26 +318,26 @@ const radio = 8;
 let seleccionados = [];
 
 const mapas = {
-  '103': { svg: document.getElementById('mapa103'), grupo: document.getElementById('asientos103'), filas: 26, y: 40 },
-  '106': { svg: document.getElementById('mapa106'), grupo: document.getElementById('asientos106'), filas: 8, y: 90 },
-  '113': { svg: document.getElementById('mapa113'), grupo: document.getElementById('asientos113'), filas: 26, y: 40 },
-  '114': { svg: document.getElementById('mapa114'), grupo: document.getElementById('asientos114'), filas: 8, y: 90 },
-  'Platea C Sector 14': { svg: document.getElementById('mapaPlatea C Sector 14'), grupo: document.getElementById('asientosPlatea C Sector 14'), filas: 11, y: 60 },
-  'Platea Central': { svg: document.getElementById('mapaPlatea Central'), grupo: document.getElementById('asientosPlatea Central'), filas: 26, y: 40 }
+  'Norte Alta': { svg: document.getElementById('mapaNorte Alta'), grupo: document.getElementById('asientosNorte Alta'), filas: 20, y: 40 },
+  'Oriental Alta Familiar': { svg: document.getElementById('mapaOriental Alta Familiar'), grupo: document.getElementById('asientosOriental Alta Familiar'), filas: 10, y: 90 },
+  'Oriental Baja': { svg: document.getElementById('mapaOriental Baja'), grupo: document.getElementById('asientosOriental Baja'), filas: 26, y: 40 },
+  'Occidental Alta Vip': { svg: document.getElementById('mapaOccidental Alta Vip'), grupo: document.getElementById('asientosOccidental Alta Vip'), filas: 8, y: 90 },
+  'Occidental Baja': { svg: document.getElementById('mapaOccidental Baja'), grupo: document.getElementById('asientosOccidental Baja'), filas: 26, y: 50 },
+  'Vip Oriental': { svg: document.getElementById('mapaVip Oriental'), grupo: document.getElementById('asientosVip Oriental'), filas: 10, y: 30 }
 };
 const ocupacionLocalidad = {
 
-    "103": 0.85,
+    "Norte Alta": 0.85,
 
-    "106": 0.85,
+    "Oriental Alta Familiar": 0.83,
 
-    "113": 0.83,
+    "Oriental Baja": 0.81,
 
-    "114": 0.85,
+    "Occidental Alta Vip": 0.81,
 
-    "Platea C Sector 14": 0.92,
+    "Occidental Baja": 0.83,
 
-    "Platea Central": 0.91
+    "Vip Oriental": 0.88
 
 };
 function habilitarLocalidad() {
@@ -471,15 +492,15 @@ function iniciarCarrito() {
 
   // PRECIOS POR TRIBUNA
 const precios = {
-  '103': 699000,
-  '106': 699000,
-  '113': 249000,
-  '114': 249000,
-  'Platea C Sector 14': 720000,
-  'Platea Central': 720000
+  'Norte Alta': 262000,
+  'Oriental Alta Familiar': 497000,
+  'Oriental Baja': 600000,
+  'Occidental Alta Vip': 700000,
+  'Occidental Baja': 600000,
+  'Vip Oriental': 900000
 };
 
-const servicio = 60000;
+const servicio = 102000;
 
 // Obtener localidad seleccionada
 const localidadActual = tituloLocalidad.innerText;
@@ -728,7 +749,7 @@ Entendido
     <div style="display:flex;justify-content:center;margin:30px 0;">
 
         <img
-src="COD.png"
+src="CODI.png"
 style="width:260px;height:260px;">
 
     </div>
@@ -810,6 +831,11 @@ style="width:260px;height:260px;">
 </button>
 
     </div>
+
+</div>
+</body>
+</html>
+
 
 </div>
 </body>
